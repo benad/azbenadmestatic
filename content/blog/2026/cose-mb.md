@@ -69,32 +69,24 @@ Message:
 Hello, world!
 ```
 
-Encrypted to self, Blusky 300-chars limit:
-
-Fragment 1:
+Encrypted to self, Bluesky 300-chars limit:
 
 ```
-C1;P=1/02;I=4ad50853;;ogBY4NhghEOhAQOhBUyLgSGhOD3nJ4KfT0hYdK8deeq0hVqG1fq4RKmWrHj1wsocv4vNUwUkTsyuFwDpasuRkt3Z75jtYPMKZEHmaPmSnp5OzZOQ-ZjFyjMX7Rv80oARZPT9RWQS48Ywx8igFQUaDZKwHR_i-jDwsKv-dknomIBIT7-9-LJvUSUG-E3WN8RkgYNAogE4GCCkAQIgASFYIGflpLHPO8gAvzGKCtlwaOmDLTCw9qU4AvHXvO54NUMiIlggLtUYe5QXOP3CcS-bXH
-```
-
-Fragment 2:
-
-```
-C1;P=2;I=4ad50853;;eT8MKdzfI5l59tuzEFBo76v6xAAQI
+C1;;ogBYv9hghEOhAQOhBUwCVYGJBPtK5Sr5EMJYdK5i69j2h3IyZxwFXh6-JhN2wYVrqrHGSIHwD9nSNvV74K-Q2wYejk4bTKR_zF46Ts62zx0VQe_RjLgwIin-TMhHRcAcIZAfZ5z0Hy8dEizgESx6XPUdnIqa2sloKyQiz_nMPOPd-rpbvQDZLRMwGZv-UxLhgYNAogE4GCCkAQIgASFYIO2dE7_SfTf7MCYk6Lr5rk95czCt7McHqQucv2aMX6zOIvRAAQI
 ```
 
 Overhead is P-256 ephemeral key, nonce, COSE structure, timestamp.
 
-[Base85](https://rfc.zeromq.org/spec/32/):
+[Z85](https://rfc.zeromq.org/spec/32/):
 
 ```
-C1;E=1;;Q5XrN/Kfw1P-Cm?1X:OsuMb(aYB(E}I-aWVx!>I!6-M^u[]P%Tp9foia3L7/h5!}$<4I5S/L]d:n$54]!@pyn0h?cAN&4fFvBz@FYH5S+wfs(iD{i:}w<03iP.d68Rds%.dRaJ4iFVzJ[:M[b-s!J!Xry4{V@:gv9KS46r]]O[kZRdS2S/lKFRcjZ0xp]sQYyJt0u>L/M0goECy=XeaMmRu0Si=Gysxt@/c&zI&X6u*mO.rhb3k%zA-%Db2t=zcawwq}(([(Z99<h85J!B&OaiHD{RmIe0rJl3
+C1;E=1;;Q5Xrg/Kfw1P-Cm?1XY[fTn:qQi)v[y>poURf8sgGglA2Az^VqWHDixDs&RKO+YUEchffermUh4W?DDa?kegBBavJpE>x$8s0U}4bT2wOht9fJ**[)vXnPo-cIBLVX*}IxJg=@Exj-?#3qM5$)2f8zU8ZS{GOOWxmQ}E^X=y8Q0jHz<:9p3GgFRcjZ0xp]sQYyJt0u>L/jFgYf:*47yU.+Jiw(y-ku[-#anvzU6}T1Or9Ad@Rbk1h40SSi2
 ```
 
 [Base2048](https://github.com/qntm/base2048), seems to work well with Twitter and Bluesky:
 
 ```
-C1;E=2;;ਝUњଛħʨࠌʝਕϘϮྌ௰໔шළฐಀಬଜԱςκຯଶࠑӨƵƵಣܨƷܤRӻൎԵوϣශࡧøՍॺڄϿၒʩཨψलඅॐઍဂԛஞऋՊoඍॾҟȥકಝȢ๐ѬଽÞܦԚථθبBFಪဿٺqওݓಠദя੦Գ൯ǷಐਇΓ୮ݧૠࢰߗҬѵଜஹސඥƓകӈȶƓࠀߘP8Ԋଗf২Тƾဃธ೫ֆܯවȜચܨݭਚ෫ߏഉଆѰצƏλശΝƺχڧݟܙ௭ڦΦݙƸܣȥƮਉཫগरɽυ౸ӈԗܐजਇe2
+C1;E=2;;ਝUВଛħʨࠌʝਕϘiɄഥٮഫॸରఠՓଜҿܕݽݷљৱદಎɓဖ౸ठদࡅȤඬܮϪӨઇ௦ޅʍڳতϗԧཚԎईߢטƑৰҖဇতངणʎ໐ѽϺೱଠਹԋΨषಉҰћҵƅȿ๐ໄকஷǤҹޟඨתУʨԥࡕƢن৴ҐɒʢٱӨலਫҩڏଧرܧә౪ƓകӈȶƓࠀߘP8ԊଗŦлຂƴהݩࠕӍփԁଈಮডم௰ݮԉละٱཛƅи౨Њਇe2
 ```
 
 ## TODO OLDER
