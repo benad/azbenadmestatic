@@ -1,5 +1,5 @@
 ---
-name: Security Update
+name: security-update
 description: Apply npm-first dependency security updates, synchronize Deno's lockfile, and verify generated site output.
 ---
 
