@@ -1,5 +1,5 @@
 ---
-name: Verify Generated Site Is Byte-Identical
+name: verify-byte-identical-site
 description: Build a baseline, rebuild after a change, and diff _site/ to prove the generated site did not change.
 ---
 

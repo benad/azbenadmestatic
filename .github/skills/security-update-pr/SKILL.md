@@ -1,5 +1,5 @@
 ---
-name: Security Update PR
+name: security-update-pr
 description: Turn fixable npm audit findings into a verified security-update branch and pull request.
 ---
 
@@ -24,7 +24,7 @@ Use this skill to prepare a verified security-update pull request.
    * If there is no matching branch in `main`'s history, use `security-YYYYMM`. Otherwise treat the unsuffixed name as number 1, find the largest existing suffix, and use the next number (starting with `-2`).
    * Check local and remote refs too. If the proposed name already exists, do not reuse or overwrite it; choose the next unused suffix.
    * Create the branch from the updated `main` with `git switch -c <branch-name>`.
-4. Follow `.github/skills/security-update.md` on the new branch. Record the dependency-manifest and lockfile state immediately before `npm audit fix`, then check whether it changed those files immediately afterward.
+4. Follow `.github/skills/security-update/SKILL.md` on the new branch. Record the dependency-manifest and lockfile state immediately before `npm audit fix`, then check whether it changed those files immediately afterward.
    * If `npm audit fix` makes no dependency-manifest or lockfile changes, stop the workflow: switch back to `main`, delete the branch created in step 3 with `git branch -d <branch-name>`, and report that no update was made. Do not continue with manual package updates, push, or create a PR.
    * Delete only the branch created by this run. If returning to `main` or safely deleting that branch is blocked, stop and report the blocker without discarding other changes.
 5. Before committing, confirm the update is complete:
