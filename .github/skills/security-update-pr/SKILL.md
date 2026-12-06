@@ -19,10 +19,13 @@ Use this skill to prepare a verified security-update pull request.
    * `git merge --ff-only origin/main`
    If `main` cannot be updated safely, stop and report the issue.
 3. Choose a unique branch name for the current month:
-   * Set `YYYYMM` from the current date (`date +%Y%m`).
-   * Inspect merge commits in `git log main --merges --format=%B` for source branch names matching `security-YYYYMM` or `security-YYYYMM-N`. Count only branch names in merge references, not advisory IDs or unrelated commit text.
-   * If there is no matching branch in `main`'s history, use `security-YYYYMM`. Otherwise treat the unsuffixed name as number 1, find the largest existing suffix, and use the next number (starting with `-2`).
-   * Check local and remote refs too. If the proposed name already exists, do not reuse or overwrite it; choose the next unused suffix.
+   * Set `BASE=security-YYYYMM` from the current date (for example, `security-202612`).
+   * Build the complete used-name set from two sources:
+     - Merge commits in `git log main --merges --format=%B`: use only explicit source branch names from merge references, such as `Merge pull request ... from owner/security-YYYYMM-N` or `Merge branch 'security-YYYYMM-N'`; do not match advisory IDs or arbitrary commit text.
+     - Local and remote refs: use `git for-each-ref --format='%(refname:short)' refs/heads refs/remotes` and retain exact names matching `BASE` or `BASE-N`, where `N` is a decimal integer of 2 or greater.
+   * If neither `BASE` nor any `BASE-N` name is used, select `BASE`.
+   * Otherwise, treat `BASE` as number 1. Find the largest existing suffix `N` among the used names, with a default of 1 if only `BASE` exists. Select `BASE-(largest + 1)`, starting at `-2`.
+   * Before creating the branch, recheck both `git branch --list <candidate>` and `git branch --remotes --list '*/<candidate>'`. If the candidate exists in either namespace, increment it again until it is unused.
    * Create the branch from the updated `main` with `git switch -c <branch-name>`.
 4. Follow `.github/skills/security-update/SKILL.md` on the new branch. Record the dependency-manifest and lockfile state immediately before `npm audit fix`, then check whether it changed those files immediately afterward.
    * If `npm audit fix` makes no dependency-manifest or lockfile changes, stop the workflow: switch back to `main`, delete the branch created in step 3 with `git branch -d <branch-name>`, and report that no update was made. Do not continue with manual package updates, push, or create a PR.
