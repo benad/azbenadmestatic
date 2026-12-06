@@ -7,6 +7,12 @@ description: Apply npm-first dependency security updates, synchronize Deno's loc
 
 Use this skill to remediate dependency vulnerabilities while verifying that the generated site remains unchanged.
 
+## Branch names
+
+This skill does not select or create a security branch. `/security-update-pr` owns branch naming and creates the branch before following this workflow.
+
+When this skill is invoked directly on a branch, do not infer a branch name from merge history or create an additional branch. Use the currently checked-out branch.
+
 ## Workflow
 
 1. Review the working tree and preserve any existing user changes.
