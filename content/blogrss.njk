@@ -17,7 +17,7 @@
     <link>{{ metadata.url }}</link>
     <description>{{ metadata.title }}</description>
     <language>en-us</language>
-    <lastBuildDate>{{ collections.posts | getNewestCollectionItemDate | getRssDate }}</lastBuildDate>
+    <lastBuildDate>{{ collections.post | getNewestCollectionItemDate | getRssDate }}</lastBuildDate>
     <atom:link href="{{ permalink | absoluteUrl(metadata.siteUrl) }}" rel="self" type="application/rss+xml" />
     {% set posts = collections.post | reverse %} 
 {%- for postIndex in range(0, maxCount if posts.length > maxCount else posts.length) %}
