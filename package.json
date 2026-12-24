@@ -8,13 +8,13 @@
         "benchmark": "DEBUG=Eleventy:Benchmark* eleventy"
     },
     "engines": {
-        "node": ">=20.19"
+        "node": ">=22.15"
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.1.7",
         "@11ty/eleventy-navigation": "^1.0.5",
         "@11ty/eleventy-plugin-bundle": "^3.0.7",
-        "@11ty/eleventy-plugin-rss": "^3.0.0",
+        "@11ty/eleventy-plugin-rss": "^4.0.1",
         "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
         "@iarna/toml": "^2.2.5",
         "@knadh/oat": "1.1.0",
