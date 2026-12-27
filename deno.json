@@ -26,8 +26,8 @@
   },
 
   "tasks": {
-    "build": "deno run -P npm:@11ty/eleventy",
-    "start": "DENO_DIR=./.deno deno run -P npm:@11ty/eleventy --serve --quiet --port=8080",
+    "build": "NO_COLOR=1 deno run -P npm:@11ty/eleventy",
+    "start": "NO_COLOR=1 DENO_DIR=./.deno deno run -P npm:@11ty/eleventy --serve --quiet --port=8080",
     "lint": "deno lint",
     "fmt": "deno fmt",
     "check": "deno check eleventy.config.mjs",
